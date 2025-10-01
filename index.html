@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>서울 한옥 카페 지도</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map').setView([37.570, 126.985], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // 서울 한옥 카페 데이터
+    var cafes = [
+      { name: "북촌커피", lat: 37.582, lng: 126.983 },
+      { name: "한옥카페마루", lat: 37.576, lng: 126.985 },
+      { name: "삼청동한옥카페", lat: 37.586, lng: 126.981 },
+      { name: "카페온한옥", lat: 37.578, lng: 126.984 },
+      { name: "한옥카페달", lat: 37.581, lng: 126.982 },
+      { name: "북촌다락", lat: 37.583, lng: 126.984 }
+    ];
+
+    cafes.forEach(function(cafe) {
+      L.marker([cafe.lat, cafe.lng])
+        .addTo(map)
+        .bindPopup(cafe.name);
+    });
+  </script>
+</body>
+</html>
